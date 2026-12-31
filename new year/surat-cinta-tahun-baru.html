@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Heppy niuw year naynuy!!</title>
+<meta name="claude:search" content="Surat cinta digital ucapan Tahun Baru 2027. Ketuk amplop bersegel hati untuk membuka surat, ditemani kembang api di langit malam berbintang.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--langit:#171038;--senja:#5b2a5e;--mawar:#c8385a;--emas:#f3cd7a;--kertas:#fff6ea;--tinta:#3d2038;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:linear-gradient(var(--langit),var(--senja)) fixed;background-color:var(--langit);color:var(--kertas);font:500 1.2rem/1.65 "Cormorant Garamond",Georgia,serif;display:grid;place-items:center;padding:32px 18px;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;width:min(100%,480px)}
+h1{font:400 clamp(2.8rem,13vw,4.4rem)/1.15 "Great Vibes",cursive;color:var(--emas);text-shadow:0 0 24px #f3cd7a66}
+#amplop{display:block;width:min(100%,340px);aspect-ratio:3/2;margin:36px auto 18px;position:relative;border:0;cursor:pointer;background:#e9a9ae;border-radius:8px;box-shadow:0 24px 50px #0007;animation:ayun 4s ease-in-out infinite}
+#amplop::before,#amplop::after{content:"";position:absolute;inset:0;border-radius:8px}
+#amplop::before{background:#f6c3c2;clip-path:polygon(0 100%,50% 45%,100% 100%)}
+#amplop::after{background:#fbd5d0;clip-path:polygon(0 0,100% 0,50% 62%)}
+#segel{position:absolute;z-index:1;left:50%;top:62%;translate:-50% -50%;width:66px;height:66px;border-radius:50%;background:var(--mawar);color:var(--kertas);display:grid;place-items:center;font-size:2rem;box-shadow:0 4px 10px #0006,inset 0 0 0 5px #a92847}
+#amplop:focus-visible,.tombol:focus-visible{outline:3px solid var(--emas);outline-offset:4px}
+article{display:none;background:var(--kertas);color:var(--tinta);text-align:left;padding:34px 28px;border-radius:6px;box-shadow:0 0 0 7px var(--kertas),0 0 0 8px var(--emas),0 28px 60px #0008;margin:26px 8px}
+article h2{font:400 2.3rem/1.3 "Great Vibes",cursive;color:var(--mawar);margin-bottom:12px}
+article p{margin-bottom:14px}
+.ttd{text-align:right;font:400 2rem/1.3 "Great Vibes",cursive;color:var(--mawar)}
+.tombol{font:italic 500 1.15rem "Cormorant Garamond",serif;background:var(--mawar);color:var(--kertas);border:0;border-radius:40px;padding:11px 26px;cursor:pointer;display:inline-block;margin:5px}
+article~.tombol{display:none}
+.slide{display:none}
+.slide.aktif{display:block;animation:naik .7s ease-out}
+.judul{font:400 2.8rem/1.3 "Great Vibes",cursive;color:var(--emas);margin-bottom:14px}
+#pin{width:190px;margin:22px auto 10px;display:block;text-align:center;font:500 2rem serif;letter-spacing:.4em;padding:8px;border-radius:14px;border:2px solid var(--emas);background:#ffffff14;color:var(--kertas)}
+#pesan{min-height:2em;color:#ffb3c4}
+.lagu{display:block;width:100%;margin:12px 0;padding:14px;border:1px solid var(--emas);border-radius:14px;background:#ffffff12;color:var(--kertas);font:inherit;cursor:pointer}
+.lagu[aria-pressed=true]{background:var(--mawar)}
+#kado{display:block;margin:30px auto;border:0;background:none;cursor:pointer;color:var(--kertas);font:italic 500 1.2rem "Cormorant Garamond",serif}
+#kado:focus-visible{outline:3px solid var(--emas)}
+.kotak{display:block;position:relative;width:180px;height:140px;margin:40px auto 18px;background:linear-gradient(90deg,transparent 42%,var(--emas) 42% 58%,transparent 58%),var(--mawar);border-radius:0 0 10px 10px;animation:ayun 2s ease-in-out infinite}
+.kotak::before{content:"";position:absolute;left:-10px;right:-10px;top:-30px;height:34px;border-radius:6px;background:linear-gradient(90deg,transparent 43%,var(--emas) 43% 57%,transparent 57%),#e25a78;box-shadow:0 5px 8px #0005;transition:.45s}
+.kotak::after{content:"\1F380";position:absolute;left:0;right:0;top:-72px;font-size:2.8rem;transition:.45s}
+.terbuka .kotak::before{transform:translate(-60px,-90px) rotate(-30deg)}
+.terbuka .kotak::after{opacity:0}
+#galeri.tampil{display:grid}
+#galeri button{position:relative}
+#galeri{display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+#galeri button{aspect-ratio:1;border:0;padding:4px;background:var(--kertas);border-radius:4px;cursor:pointer;color:var(--tinta);font:inherit}
+#galeri img,#galeri span{width:100%;height:100%;object-fit:cover;display:grid;place-items:center}
+dialog{margin:auto;border:0;padding:8px;background:var(--kertas);border-radius:6px;max-width:92vw}
+dialog img{display:block;max-width:100%;max-height:80vh}
+dialog::backdrop{background:#000c}
+.buka #amplop,.buka .petunjuk{display:none}
+.buka article{display:block;animation:naik .9s ease-out}
+.buka article~.tombol{display:inline-block}
+.hati{position:fixed;bottom:-30px;color:#ff8fa8;animation:terbang 7s linear forwards;pointer-events:none}
+@keyframes ayun{50%{transform:translateY(-10px) rotate(1deg)}}
+@keyframes naik{from{opacity:0;transform:translateY(60px) scale(.9)}}
+@keyframes terbang{to{transform:translate(30px,-110vh) rotate(40deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.hati{display:none}}
+/* tema bunga */
+:root{color-scheme:light;--langit:#fff1f4;--senja:#e4f0dc;--mawar:#b83260;--emas:#a84a6c;--kertas:#fffaf7;--tinta:#4a2438}
+body{color:var(--tinta)}
+h1,.judul{text-shadow:0 2px 0 #fff}
+.lagu,#kado{color:var(--tinta)}
+.lagu{background:#ffffffb0}
+.lagu[aria-pressed=true]{color:#fff}
+#pesan{color:var(--mawar)}
+.hati{color:var(--mawar)}
+.bunga{position:fixed;font-size:3.6rem;line-height:1;pointer-events:none;letter-spacing:-.25em}
+#titik{font-size:2.2rem;letter-spacing:.3em;margin:16px 0 4px}
+#tombolPin{display:grid;grid-template-columns:repeat(3,72px);gap:12px;justify-content:center}
+#tombolPin button{height:72px;border:0;border-radius:42% 58% 45% 55%/55% 45% 58% 42%;background:radial-gradient(circle,#fff 35%,#ffc4d6);color:var(--tinta);font:500 1.7rem serif;box-shadow:0 5px 12px #b8326033;cursor:pointer}
+#tombolPin button:active{transform:scale(.9) rotate(20deg)}
+#besar{text-align:center;width:min(92vw,480px);touch-action:pan-y}
+#besar img{margin:auto;width:100%;height:65vh;object-fit:contain}
+#besar .tombol{padding:6px 20px}
+.terbuka .kotak{animation:getar .9s forwards}
+.terbuka .kotak::before{transition-delay:.8s}
+@keyframes getar{10%,30%,50%,70%{translate:-7px 0;rotate:-4deg}20%,40%,60%{translate:7px 0;rotate:4deg}75%{scale:.85}100%{scale:1.45}}
+.letus{position:fixed;z-index:5;pointer-events:none;font-size:1.8rem}
+</style>
+</head>
+<body>
+<canvas id="langit" aria-hidden="true"></canvas>
+<main>
+  <section class="slide aktif">
+    <h1>untuk nayla</h1>
+    <p>apa hayo pin nya...(clue nya.. hari dimana aku ngajak ketemuan dideket rumah).</p>
+    <p id="titik" aria-live="polite"></p>
+    <p id="pesan" role="status"></p>
+    <div id="tombolPin"></div>
+  </section>
+  <section class="slide">
+    <h2 class="judul">song of the year kita</h2>
+    <div id="daftar"></div>
+    <p id="info" role="status"></p>
+    <button class="tombol" data-ke="2">Lanjut ke surat</button>
+  </section>
+  <section class="slide">
+  <h1>Selamat tahun baru sayangg!!</h1>
+  <button id="amplop" aria-label="Buka surat"><span id="segel">♥</span></button>
+  <p class="petunjuk">ada surat nih, buka yakk.</p>
+
+  <article>
+    <h2 id="kepada"></h2>
+    <div id="isi"></div>
+    <p class="ttd" id="dari"></p>
+  </article>
+  <button class="tombol" data-ke="3">Beberapa highlight kita di tahun sebelumnya</button>
+  </section>
+  <section class="slide">
+    <h2 class="judul">Kenangan kita</h2>
+    <button id="kado"><span class="kotak"></span>Ketuk kotaknya</button>
+    <div id="galeri"></div>
+    <button class="tombol" data-ke="2">Kembali ke surat</button>
+    <button class="tombol" data-ke="4">Lanjut</button>
+  </section>
+  <section class="slide">
+    <h2 class="judul">Sampai jumpa di 2027</h2>
+    <p>Semoga kenangan kita bertambah banyak tahun ini.</p>
+    <button class="tombol" id="lagi">Nyalakan kembang api</button>
+    <button class="tombol" data-ke="1">Ganti lagu</button>
+  </section>
+  <dialog id="besar">
+    <img id="fotoBesar" alt="Foto kenangan">
+    <p id="nomor"></p>
+    <button class="tombol" id="mundur" aria-label="Foto sebelumnya">‹</button>
+    <button class="tombol" id="tutup">Tutup</button>
+    <button class="tombol" id="maju" aria-label="Foto berikutnya">›</button>
+  </dialog>
+</main>
+<div class="bunga" style="left:-6px;top:-4px" aria-hidden="true">🌸🌿</div>
+<div class="bunga" style="right:4px;top:-4px" aria-hidden="true">🌿🌺</div>
+<div class="bunga" style="left:-6px;bottom:0" aria-hidden="true">🌷🌹</div>
+<div class="bunga" style="right:4px;bottom:0" aria-hidden="true">🌼🌷</div>
+
+<script>
+// ===== UBAH BAGIAN INI =====
+const KEPADA = "untuk naynuy";
+const DARI = "dari haneep";
+const ISI = [
+  "sebelumnya aku pengen ngucapin banyak terimakasih sama kamu, untuk semua hari yang awalnyaterasa biasa saja, namun setelah aku mengenal kamu... rasanya setiap hari itu terasa layak untuk dikenang.",
+  "terimkasih yaa untuk semua tawa kamu.. untuk setiap sabar kamu dan terimakasih untuk tetap memilih tinggal saat keadaan sedang tidak mudah.",
+  "di tahun yang baru ini, aku ga mengharapkan semuanya untuk sempurna, aku cuma pengen kamu tetep ada di samping aku.. begitupun sebaliknya, merayakan hari hari indah bersama dan saling menguatkan satu sama lain.",
+  "selamat tahun baru yaa sayaangg!! semoga di tahun  yang baru ini kamu selalu punya alasan untuk tersenyum lebar, selalu di kelilingi kebahagiaan dan selalu diberkahi kesehatan yang melimpah... aamiin"
+];
+// ===========================
+
+const $ = id => document.getElementById(id);
+$("kepada").textContent = KEPADA;
+$("dari").textContent = DARI;
+ISI.forEach(t => { const p = document.createElement("p"); p.textContent = t; $("isi").append(p); });
+
+const c = $("langit"), x = c.getContext("2d");
+const tenang = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W, H, bintang, percik = [];
+function ukur(){
+  W = c.width = innerWidth; H = c.height = innerHeight;
+  bintang = Array.from({length:45}, () => [Math.random()*W, Math.random()*H, Math.random()*1.4+.3, Math.random()*6]);
+}
+function ledakan(){
+  const px = W*(.15+Math.random()*.7), py = H*(.1+Math.random()*.4);
+  const warna = ["#d6336c","#ff7aa2","#9b6bd3","#e8a21a"][Math.random()*4|0];
+  for(let i=0;i<60;i++){
+    const a = i/60*6.283, v = 1+Math.random()*3;
+    percik.push({x:px, y:py, vx:Math.cos(a)*v, vy:Math.sin(a)*v, hidup:1, warna});
+  }
+}
+function gambar(t){
+  x.clearRect(0,0,W,H);
+  x.fillStyle = "#f49ab5";
+  for(const [bx,by,r,f] of bintang){
+    x.globalAlpha = .7;
+    x.beginPath();
+    x.ellipse(bx + Math.sin(t/900+f)*18, (by + t*r*.02) % H, r*5, r*3, f + t/1500, 0, 7);
+    x.fill();
+  }
+  percik = percik.filter(p => p.hidup > 0);
+  for(const p of percik){
+    p.x += p.vx; p.y += p.vy; p.vy += .03; p.vx *= .98; p.hidup -= .012;
+    x.globalAlpha = Math.max(p.hidup,0); x.fillStyle = p.warna;
+    x.beginPath(); x.arc(p.x,p.y,2,0,7); x.fill();
+  }
+  x.globalAlpha = 1;
+  if(!tenang) requestAnimationFrame(gambar);
+}
+function rayakan(){
+  if(tenang) return;
+  for(let i=0;i<6;i++) setTimeout(ledakan, i*350);
+  for(let i=0;i<18;i++){
+    const h = document.createElement("span");
+    h.className = "hati"; h.textContent = ["🌸","🌺","🌷","✿"][i%4];
+    h.style.left = Math.random()*95+"vw";
+    h.style.fontSize = 12+Math.random()*22+"px";
+    h.style.animationDelay = Math.random()*3+"s";
+    document.body.append(h);
+    setTimeout(() => h.remove(), 10500);
+  }
+}
+// ===== PIN, LAGU, FOTO =====
+const PIN = "26126";
+const LAGU = [
+  {judul:"cahaya", file:"music/cahaya.mp3"},
+  {judul:"jatuh suka", file:"music/jatuh-suka.mp3"},
+  {judul:"garis terdepan", file:"music/garis-terdepan.mp3"}
+];
+const FOTO = Array.from({length:20}, (_, i) => `foto/${i+1}.jpg`);
+
+const slide = document.querySelectorAll(".slide");
+function ke(n){
+  slide.forEach((s,i) => s.classList.toggle("aktif", i === n));
+  scrollTo(0,0);
+  if(n === 4) rayakan();
+}
+document.querySelectorAll("[data-ke]").forEach(b => b.onclick = () => ke(+b.dataset.ke));
+let ketik = "";
+function titik(){ $("titik").textContent = "🌸".repeat(ketik.length) + "○".repeat(PIN.length-ketik.length); }
+function tekan(a){
+  if(!slide[0].classList.contains("aktif")) return;
+  if(a === "⌫") ketik = ketik.slice(0,-1);
+  else if(ketik.length < PIN.length) ketik += a;
+  $("pesan").textContent = "";
+  titik();
+  if(ketik.length < PIN.length) return;
+  if(ketik === PIN) return ke(1);
+  $("pesan").textContent = "yaah salahh.. coba lagi yaa";
+  ketik = ""; titik();
+}
+["1","2","3","4","5","6","7","8","9","","0","⌫"].forEach(a => {
+  const b = document.createElement(a ? "button" : "span");
+  b.textContent = a;
+  if(a) b.onclick = () => tekan(a);
+  $("tombolPin").append(b);
+});
+titik();
+addEventListener("keydown", e => {
+  if(/^\d$/.test(e.key)) tekan(e.key);
+  if(e.key === "Backspace") tekan("⌫");
+});
+
+const pemutar = new Audio();
+pemutar.loop = true;
+LAGU.forEach(l => {
+  const b = document.createElement("button");
+  b.className = "lagu"; b.textContent = "♫ " + l.judul;
+  b.onclick = () => {
+    document.querySelectorAll(".lagu").forEach(o => o.setAttribute("aria-pressed", o === b));
+    $("info").textContent = "";
+    pemutar.src = l.file;
+    pemutar.play().catch(() => $("info").textContent = "File lagu ini belum dimasukkan.");
+  };
+  $("daftar").append(b);
+});
+
+FOTO.forEach((f,i) => {
+  const b = document.createElement("button"), g = new Image();
+  g.alt = "Kenangan " + (i+1);
+  g.onerror = () => {
+    g.onerror = null;
+    FOTO[i] = g.src = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#ffd9e4"/><text x="200" y="235" font-size="100" text-anchor="middle" fill="#b83260">${i+1}</text></svg>`);
+  };
+  g.src = f;
+  b.append(g);
+  b.onclick = () => { tampilkan(i); $("besar").showModal(); };
+  $("galeri").append(b);
+});
+$("kado").onclick = () => {
+  const kado = $("kado");
+  if(kado.disabled) return;
+  kado.disabled = true;
+  kado.classList.add("terbuka");
+  setTimeout(() => {
+    const r = kado.querySelector(".kotak").getBoundingClientRect();
+    const cx = r.left + r.width/2, cy = r.top + r.height/2;
+    kado.style.display = "none";
+    $("galeri").classList.add("tampil");
+    if(tenang) return;
+    for(let n=0;n<36;n++){
+      const s = document.createElement("span");
+      s.className = "letus";
+      s.textContent = ["🌸","🌺","🌷","🌼","✨","💖"][n%6];
+      s.style.left = cx+"px";
+      s.style.top = cy+"px";
+      document.body.append(s);
+      const a = n/36*6.283, j = 140+Math.random()*260;
+      s.animate([
+        {transform:"translate(-50%,-50%) scale(.3)", opacity:1},
+        {transform:`translate(${Math.cos(a)*j}px,${Math.sin(a)*j}px) rotate(${Math.random()*540}deg) scale(1.4)`, opacity:0}
+      ], {duration:900+Math.random()*700, easing:"cubic-bezier(.1,.8,.3,1)", fill:"forwards"}).onfinish = () => s.remove();
+    }
+    rayakan();
+    [...$("galeri").children].forEach((b,i) => {
+      const q = b.getBoundingClientRect();
+      const tx = q.left + q.width/2, ty = q.top + q.height/2;
+      const x0 = cx - tx, y0 = cy - ty;
+      const a = i/20*6.283, jauh = .55 + Math.random()*.45;
+      const x1 = innerWidth/2 + Math.cos(a)*jauh*innerWidth*.42 - tx;
+      const y1 = cy + Math.sin(a)*jauh*innerHeight*.4 - ty;
+      const acak = `translate(${x1}px,${y1}px) rotate(${(Math.random()-.5)*120}deg)`;
+      b.animate([
+        {transform:`translate(${x0}px,${y0}px) scale(.05)`, opacity:0, easing:"cubic-bezier(.05,.9,.2,1)"},
+        {transform:acak+" scale(1.15)", opacity:1, offset:.22},
+        {transform:acak, offset:.62, easing:"ease-in-out"},
+        {transform:"none"}
+      ], {duration:2600, delay:i*8, fill:"backwards"});
+    });
+  }, 900);
+};
+
+let kini = 0, awalX = null;
+function tampilkan(n){
+  kini = (n + FOTO.length) % FOTO.length;
+  $("fotoBesar").src = FOTO[kini];
+  $("nomor").textContent = (kini+1) + " dari " + FOTO.length;
+}
+$("mundur").onclick = () => tampilkan(kini-1);
+$("maju").onclick = () => tampilkan(kini+1);
+$("tutup").onclick = () => $("besar").close();
+$("fotoBesar").draggable = false;
+$("besar").onpointerdown = e => awalX = e.clientX;
+$("besar").onpointerup = e => {
+  if(awalX === null) return;
+  const geser = e.clientX - awalX;
+  awalX = null;
+  if(Math.abs(geser) > 40) tampilkan(kini + (geser < 0 ? 1 : -1));
+};
+addEventListener("keydown", e => {
+  if(!$("besar").open) return;
+  if(e.key === "ArrowLeft") tampilkan(kini-1);
+  if(e.key === "ArrowRight") tampilkan(kini+1);
+});
+
+addEventListener("pointerdown", e => {
+  if(tenang) return;
+  const wadah = $("besar").open ? $("besar") : document.body;
+  for(let n=0;n<7;n++){
+    const s = document.createElement("span");
+    s.className = "letus";
+    s.setAttribute("aria-hidden", "true");
+    s.textContent = ["🌸","🌺","🌷","🌼"][n%4];
+    s.style.left = e.clientX+"px";
+    s.style.top = e.clientY+"px";
+    wadah.append(s);
+    const a = n/7*6.283 + Math.random(), j = 40+Math.random()*45;
+    s.animate([
+      {transform:"translate(-50%,-50%) scale(.2)", opacity:1},
+      {transform:`translate(calc(-50% + ${Math.cos(a)*j}px), calc(-50% + ${Math.sin(a)*j}px)) rotate(${Math.random()*360}deg) scale(1)`, opacity:0}
+    ], {duration:800, easing:"ease-out", fill:"forwards"}).onfinish = () => s.remove();
+  }
+});
+
+$("amplop").onclick = () => { document.body.classList.add("buka"); rayakan(); };
+$("lagi").onclick = rayakan;
+addEventListener("resize", ukur);
+ukur(); gambar(0);
+</script>
+</body>
+</html>
